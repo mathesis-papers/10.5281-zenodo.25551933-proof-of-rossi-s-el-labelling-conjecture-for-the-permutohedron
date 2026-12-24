@@ -5,13 +5,15 @@
 We prove Rossi’s Conjecture 8.7 (arXiv:2611.25741v1, §8.4, p. 21) for every n ≥ 2 by labelling each adjacent block merge according to the cuts to its right. The edge from the empty face to a permutation carries its inversion number. Two labellings on the same alphabet from 0 through n(n−1)/2 give the same rising chain in every interval, one for strict increase and one for weak increase. With these bottom labels on four letters, restricting each merge label to depend on the two blocks alone raises the minimum alphabet size from seven to ten.
 
 - PDF: [frozen public file](paper.pdf)
+- DOI: [https://doi.org/10.5281/zenodo.25551934](https://doi.org/10.5281/zenodo.25551934)
+- Concept DOI: [https://doi.org/10.5281/zenodo.25551933](https://doi.org/10.5281/zenodo.25551933)
 - License: CC-BY-4.0
 - Version: 2
 - Mathesis record: [rossi-2026-el-labeling](https://mathesis-omega-research.apps.chrono-ai.fun/papers/rossi-2026-el-labeling?version=2)
 
 ## How to cite
 
-Haobo Ma, Wenlin Zhang (2026). Proof of Rossi's EL-labelling conjecture for the permutohedron. Mathesis, version 2. https://mathesis-omega-research.apps.chrono-ai.fun/papers/rossi-2026-el-labeling?version=2
+Haobo Ma, Wenlin Zhang (2026). Proof of Rossi's EL-labelling conjecture for the permutohedron. Mathesis, version 2. https://doi.org/10.5281/zenodo.25551934
 
 ## Statement progress
 
