@@ -1,0 +1,48 @@
+{
+  "app_actor": 5732095,
+  "bootstrap_sha256": "2f0ca2c5439a8ad09a37d899e7e871a4d0d026aa7da8775bff2952c767db1a18",
+  "branch": "main",
+  "repository": "mathesis-papers/10.5281-zenodo.25551933-proof-of-rossi-s-el-labelling-conjecture-for-the-permutohedron",
+  "ruleset": {
+    "bypass_actors": [
+      {
+        "actor_id": 5732095,
+        "actor_type": "Integration",
+        "bypass_mode": "always"
+      },
+      {
+        "actor_id": 5,
+        "actor_type": "RepositoryRole",
+        "bypass_mode": "always"
+      }
+    ],
+    "conditions": {
+      "ref_name": {
+        "exclude": [],
+        "include": [
+          "~DEFAULT_BRANCH"
+        ]
+      }
+    },
+    "enforcement": "active",
+    "name": "Mathesis paper proof",
+    "rules": [
+      {
+        "parameters": {
+          "do_not_enforce_on_create": false,
+          "required_status_checks": [
+            {
+              "context": "Mathesis paper proof",
+              "integration_id": 15368
+            }
+          ],
+          "strict_required_status_checks_policy": true
+        },
+        "type": "required_status_checks"
+      }
+    ],
+    "target": "branch"
+  },
+  "schema": "mathesis.paper-harness-protection.v1",
+  "state": "create_attempted"
+}
