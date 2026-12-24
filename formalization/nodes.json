@@ -1,0 +1,152 @@
+{
+  "nodes": [
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s1",
+      "contributor": null,
+      "identity": "collected:rossi-2026-el-labeling:2:s1",
+      "kind": "paper",
+      "label": "Theorem",
+      "lean_source": {
+        "revision": "900637a3c6df64cc46948bac782897f224ff656b",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/900637a3c6df64cc46948bac782897f224ff656b/D5/S3/Combinatorics/Geometry/Permutohedra/RossiAllIntervals.lean"
+      },
+      "lineage": "collected:rossi-2026-el-labeling:s1",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "rossi-2026-el-labeling",
+      "scope": "in_scope",
+      "statement": "For each integer $n\\ge2$, the face lattice of the permutohedron on $n$\nletters, including the empty face, has two edge labellings with values in\n$\\{0,\\ldots,\\binom n2\\}$. Both label each bottom edge by the number of\ninverted pairs of positions in its permutation. In every closed interval,\none maximal chain is simultaneously the unique strictly increasing chain\nfor the first labelling and the unique weakly increasing chain for the second.\nFor each labelling its word is strictly lexicographically smaller than the\nword of every other maximal chain in that interval.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Proof of Rossi's EL-labelling conjecture for the permutohedron",
+      "toolchain": null,
+      "version": 2,
+      "work": "rossi-2026-el-labeling"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s2",
+      "contributor": null,
+      "identity": "collected:rossi-2026-el-labeling:2:s2",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "900637a3c6df64cc46948bac782897f224ff656b",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/900637a3c6df64cc46948bac782897f224ff656b/D5/S3/Combinatorics/Geometry/Permutohedra/RossiAllIntervals.lean"
+      },
+      "lineage": "collected:rossi-2026-el-labeling:s2",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "rossi-2026-el-labeling",
+      "scope": "in_scope",
+      "statement": "For $n\\ge3$, no EL-labelling of the permutohedron face lattice on $n$\nletters with inversion numbers on bottom edges can assign each merge\nfrom a permutation a label determined solely by the set of letters before\nthe deleted bar. This holds for either convention.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Proof of Rossi's EL-labelling conjecture for the permutohedron",
+      "toolchain": null,
+      "version": 2,
+      "work": "rossi-2026-el-labeling"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s3",
+      "contributor": null,
+      "identity": "collected:rossi-2026-el-labeling:2:s3",
+      "kind": "paper",
+      "label": "Theorem",
+      "lean_source": {
+        "revision": "900637a3c6df64cc46948bac782897f224ff656b",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/900637a3c6df64cc46948bac782897f224ff656b/D5/S3/Combinatorics/Geometry/Permutohedra/RossiAllIntervals.lean"
+      },
+      "lineage": "collected:rossi-2026-el-labeling:s3",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "rossi-2026-el-labeling",
+      "scope": "in_scope",
+      "statement": "Let $n\\ge3$. Suppose an EL-labelling of the permutohedron face lattice\non $n$ letters uses a totally ordered alphabet and assigns each permutation\nits inversion number on the bottom edge. If the label of a merge from\na permutation depends only on the ordered pair of letters merged, the\nalphabet has at least $\\binom n2+2n-4$ elements, for either strict or weak\nincrease.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Proof of Rossi's EL-labelling conjecture for the permutohedron",
+      "toolchain": null,
+      "version": 2,
+      "work": "rossi-2026-el-labeling"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s4",
+      "contributor": null,
+      "identity": "collected:rossi-2026-el-labeling:2:s4",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "900637a3c6df64cc46948bac782897f224ff656b",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/900637a3c6df64cc46948bac782897f224ff656b/D5/S3/Combinatorics/Geometry/Permutohedra/RossiAllIntervals.lean"
+      },
+      "lineage": "collected:rossi-2026-el-labeling:s4",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "rossi-2026-el-labeling",
+      "scope": "in_scope",
+      "statement": "On the permutohedron face lattice on four letters, with inversion numbers\non bottom edges and each merge label a function of the ordered pair of\nadjacent blocks merged, the minimum size of a totally ordered EL alphabet\nis ten under either convention.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Proof of Rossi's EL-labelling conjecture for the permutohedron",
+      "toolchain": null,
+      "version": 2,
+      "work": "rossi-2026-el-labeling"
+    }
+  ]
+}

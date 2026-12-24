@@ -1,0 +1,349 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Proof of Rossi's EL-labelling conjecture for the permutohedron},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Inversion labels on the face lattice; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Proof of Rossi's EL-labelling conjecture\\for the permutohedron}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore\\\small ChronoAI Pte Ltd, Singapore}
+\date{23 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove Rossi's Conjecture~8.7 (\cite[\S8.4, p.~21]{R}, arXiv:2611.25741v1)
+for every $n\ge2$ by labelling each adjacent block merge according to the
+cuts to its right. The edge from the empty face to a permutation carries
+its inversion number. Two labellings on the same alphabet
+$\{0,\ldots,\binom n2\}$ give the same rising chain in every interval,
+one for strict increase and one for weak increase. With these bottom labels on four letters,
+restricting each merge label to depend on the two blocks alone raises
+the minimum alphabet size from seven to ten.
+\end{abstract}
+
+\section{The prescribed labels}
+
+Rossi states the following conjecture \cite[Conjecture~8.7, p.~21]{R}.
+\begin{quote}
+\textquotedblleft For every $n\ge2$ the lattice $L_n$ has an EL-labelling with labels
+$0,1,\ldots,\binom n2$, in which the atom $\rho$ receives the label
+$\operatorname{inv}(\rho)$ on the edge from $\bot$.\textquotedblright
+\end{quote}
+Rossi gives recursive atom orderings \cite[Theorem~8.2, p.~20]{R} and
+reports successful searches for $n=3,4,5$ \cite[\S8.4]{R}. An EL-labelling assigns a fixed label to each cover.
+In each interval exactly one maximal chain must have increasing labels,
+and its word must come first lexicographically \cite[\S8.1, p.~19]{R}.
+For the two conventions see Wachs \cite[Definition~3.2.1 and
+Remark~3.2.5, pp.~46--47]{W}.
+
+In Rossi's model of $L_n$ \cite[Definitions~2.1 and 2.3, Proposition~2.2 and Lemmas~2.4--2.5,
+pp.~3--4]{R}, a nonempty face $x=(B_1|\cdots|B_k)$ is an ordered partition
+of $[n]=\{1,\ldots,n\}$ into nonempty blocks. Its rank is $r(x)=n-k$.
+Each bar represents a \emph{cut}, the union of the blocks to its left.
+Merging two adjacent blocks deletes just their intervening cut.
+These merges are precisely the covers with nonempty lower face.
+The empty face $\bot$ is covered by the permutations, written as singleton blocks.
+
+\begin{theorem}\label{thm:main}
+For each integer $n\ge2$, the face lattice of the permutohedron on $n$
+letters, including the empty face, has two edge labellings with values in
+$\{0,\ldots,\binom n2\}$. Both label each bottom edge by the number of
+inverted pairs of positions in its permutation. In every closed interval,
+one maximal chain is simultaneously the unique strictly increasing chain
+for the first labelling and the unique weakly increasing chain for the second.
+For each labelling its word is strictly lexicographically smaller than the
+word of every other maximal chain in that interval.
+\end{theorem}
+
+\newpage
+\section{Choosing the first merge}
+
+Call a cut between adjacent blocks $A|B$ \emph{bad} if $\max A>\min B$,
+and \emph{good} otherwise. For a cut $d$ of $x$, let $b_x(d)$ and $g_x(d)$
+count the bad and good cuts, respectively, strictly to its right.
+Ehrenborg, Morel and Readdy merge exactly at good cuts in the proof
+of \cite[Proposition~4.1, p.~869]{E}. We use both kinds of cuts to assign
+edge labels.
+Write $N=\binom n2$. Give the edge deleting $d$ the label
+\[
+ s_x(d)=
+ \begin{cases}
+ r(x)+b_x(d)&\text{if $d$ is bad},\\
+ N-g_x(d)&\text{if $d$ is good}.
+ \end{cases}
+\]
+The counts include every cut to the right, even one that the interval
+requires us to keep. Each count is at most $k-2$. Thus bad labels lie
+between $r(x)$ and $n-2$, and good labels between $N-(n-2)$ and $N$.
+The ranges are disjoint since
+$N-2(n-2)=1+(n-2)(n-3)/2>0$.
+
+Fix a target $y\ge x$ with $x\ne\bot$. The \emph{available} cuts are
+those of $x$ absent from $y$. A maximal chain deletes them in some order,
+since every subset of a nested family of cuts still determines a face
+by taking successive differences. At each step take the available cut
+of least label. This means taking the rightmost available bad cut if
+there is one, and otherwise the leftmost available good cut.
+Indeed, among cuts of the same kind the count strictly decreases from
+left to right. The choice is unique, so the chain is lexicographically
+first by comparison at the first different merge.
+
+\paragraph{How a deletion affects its neighbours.}
+A surviving bad cut stays bad because its witnessing pair survives.
+Only the immediate neighbours of a deleted cut can change status.
+Deleting a good cut $A|B$ preserves every status, since
+$\min(A\cup B)=\min A$ and $\max(A\cup B)=\max B$.
+In contrast, in $(3|1|2)$, deleting the bad first cut makes the second bad.
+On the way to the one-block face the least-label rule gives $(0,1)$,
+whereas deleting the second cut first gives $(3,1)$.
+
+\paragraph{The chosen chain rises.}
+Consider successive choices $d,e$, writing $x'$ for the face after deleting
+$d$. If $d$ is good, all available cuts are good and $e$ lies to its right.
+The good count drops by at least one because it previously counted $e$.
+A bad cut followed by a good cut gives a rise by the disjoint ranges.
+Suppose both choices are bad. Every old bad cut to the right of $d$
+still lies to the right of $e$. Indeed, this is immediate if $e$ lies
+to the left. If $e$ lies to the right, it was available and good before
+the first step, so it must have been the immediate right neighbour of $d$.
+Hence $b_{x'}(e)\ge b_x(d)$, and the rank increases by one.
+
+\paragraph{A rising chain must make this choice.}
+Induct on the number of available cuts, with zero and one immediate.
+In a strictly rising chain starting with $d,e$, the suffix starting with
+$e$ follows the rule by induction. Suppose $d$ violated the rule.
+If $d$ was good while an available bad cut remained, $e$ is bad and the
+label drops. If all available cuts were good, $e$ must lie to the left
+of $d$. Every good cut counted at $d$ is still counted at $e$, precluding
+a strict rise.
+
+Finally suppose $d$ was bad but another available bad cut $j$ lay to
+its right. Then $j$ survives as bad, so $e$ is bad and lies at or to
+the right of $j$. Every cut strictly beyond $e$ is separated from $d$
+by $j$ and retains its status. Thus $b_{x'}(e)\le b_x(d)-1$, since the
+old count included $j$. This cancels the rank increase, giving
+$s_{x'}(e)\le s_x(d)$, again impossible.
+
+\newpage
+\section{Starting at the empty face}
+
+As in \cite[\S8.4]{R}, label the edge to $\rho=(\rho_1|\cdots|\rho_n)$ by
+$\operatorname{inv}(\rho)=\#\{(i,j):1\le i<j\le n,\ \rho_i>\rho_j\}$.
+These labels already use the whole alphabet. Starting with the permutation
+of one letter, insertion of the new largest letter at each stage adds
+any number of inversions from zero to the old length. The attainable
+totals thus fill the integer interval from zero to $N$ by induction.
+
+For a nonempty target $y$, use the sorting map $f$ of Ehrenborg, Morel
+and Readdy \cite[\S4, pp.~868--869]{E}, as in Rossi's proof of
+Theorem~8.2 \cite[p.~20]{R}. Form $\sigma$ by listing each block of $y$
+in increasing order, keeping the blocks in their given order. Every atom
+below $y$ is such a concatenation with some internal order in each block.
+Inversions between blocks are fixed. Hence $\sigma$ uniquely minimizes
+the first label.
+
+Every available cut $d$ at $\sigma$ is an ascent. Together with the good
+cuts to its right it supplies $1+g_\sigma(d)$ distinct noninversions.
+Thus $\operatorname{inv}(\sigma)<N-g_\sigma(d)=s_\sigma(d)$.
+The least-label chain above $\sigma$ therefore extends to a rising chain
+from $\bot$, lexicographically first by the two successive minimizations.
+If $y$ is an atom, the single bottom edge suffices.
+
+As in \cite[Theorem~8.2]{R}, any other atom $\rho$ below $y$ has a
+descent inside some block of $y$.
+A rising suffix must therefore start at an available bad cut $d$.
+This descent and the bad cuts to its right give distinct inversions, so
+$\operatorname{inv}(\rho)\ge 1+b_\rho(d)>s_\rho(d)$ since $r(\rho)=0$.
+This excludes every other first edge.
+
+\paragraph{Weak increase.}
+Keep the bottom labels and replace each merge label by $s_x(d)-r(x)$.
+These values lie in $[0,N]$ by the bounds in Section~2 and $r(x)\le n-2$
+at a merge. Consecutive merge ranks differ by one, so strict increase
+of their integer labels is equivalent to weak increase after subtraction.
+At the first merge above an atom the subtraction is zero, but both comparisons
+with the bottom label just proved are strict. Hence the same chain is
+uniquely weakly rising. Within an interval the subtractions depend only
+on the position in the word, preserving lexicographic order. Equal endpoints,
+including $\bot$, give one empty word. This proves Theorem~\ref{thm:main}.
+
+For $n=2$ the two words from bottom to top are $(0,1)$ through $(1|2)$
+and $(1,0)$ through $(2|1)$ for both labellings.
+
+\paragraph{Related questions.}
+Theorem~1 settles the EL-shellability problem in Rossi's list
+\cite[\S10.3, item~3, p.~26]{R}.
+Bj\"orner's shelling theorem \cite[Theorem~2.1]{B}, in the form of
+\cite[Theorem~4.2, p.~869]{E}, orders the facets of the Coxeter complex.
+Theorem~1 gives labels on covers of the permutohedron face lattice
+that work simultaneously in all intervals. Sagan and Sundaram
+\cite[Question~2.8, p.~11]{S} ask
+\textquotedblleft Does $\Omega^{(d)}_{dm}$ have an EL-labeling?\textquotedblright{}
+Here every block size is divisible by $d$, and a bottom element is adjoined.
+Taking $d=1$ and $m=n$ gives exactly our lattice. The proof above concerns
+this case. For $d>1$ the atoms have blocks of size $d$
+\cite[Lemma~2.1(b), p.~5]{S}.
+
+\paragraph{Proof coverage.}
+In
+\href{https://github.com/the-omega-institute/trureturing/blob/900637a3c6df64cc46948bac782897f224ff656b/D5/S3/Combinatorics/Geometry/Permutohedra/RossiAllIntervals.lean}{\texttt{RossiAllIntervals.lean}}
+the namespace \texttt{Rossi.AllIntervals} uses the cut model.
+Its theorem
+\texttt{rossi\_conjecture\_8\_7} proves Theorem~1 for both conventions
+and \texttt{intervalMaxChain\_iff} identifies maximal chains with unique
+saturated paths. Alphabet exhaustion and Section~4 have written proofs.
+The ten-label construction in Section~5 is verified by exhaustive
+enumeration in \texttt{check.py}, which also checks Theorem~1 for $2\le n\le6$.
+
+\newpage
+\section{How much of the face must a merge label see?}
+
+Rossi reports experiments with labels based on the deleted cut or on the
+pair of letters merged \cite[\S8.4, p.~21]{R}. We examine two precise
+restrictions, keeping the bottom labels fixed. Rossi reports nine labels
+for a pair rule at $n=4$ without specifying this constraint for that
+experiment. The ten-label minimum below includes it. Throughout this section
+the alphabet is totally ordered and contains the usual ordered integers
+$0,\ldots,N$. Other labels may lie anywhere in the order.
+
+Consider a permutation with adjacent letters $a<b$ and the permutation
+obtained by interchanging them. Their common merge is above just these
+two atoms. If the first permutation has $t$ inversions, the second has
+$t+1$. In the interval from $\bot$ to the common merge, the chain
+through the first atom must rise by lexicographic minimality. The other
+chain must fail to rise. Thus their respective merge labels $u,v$ satisfy
+\[
+ \begin{array}{c|cc}
+   &u&v\\ \hline
+   \text{strict convention}&>t&\le t+1\\
+   \text{weak convention}&\ge t&<t+1
+ \end{array}
+\]
+
+\begin{corollary}
+For $n\ge3$, no EL-labelling of the permutohedron face lattice on $n$
+letters with inversion numbers on bottom edges can assign each merge
+from a permutation a label determined solely by the set of letters before
+the deleted bar. This holds for either convention.
+\end{corollary}
+\begin{proof}
+Compare the first bars in $231$ and $213$, appending $4,\ldots,n$ in
+order to both. The cut is $\{2\}$ in both cases. The ascent in $231$
+requires a label at least two and the descent in $213$ a label at most one.
+\end{proof}
+
+\begin{theorem}\label{thm:bound}
+Let $n\ge3$. Suppose an EL-labelling of the permutohedron face lattice
+on $n$ letters uses a totally ordered alphabet and assigns each permutation
+its inversion number on the bottom edge. If the label of a merge from
+a permutation depends only on the ordered pair of letters merged, the
+alphabet has at least $\binom n2+2n-4$ elements, for either strict or weak
+increase.
+\end{theorem}
+\begin{proof}
+Any two first merges from the same atom have distinct labels. Indeed,
+deleting the two bars in either order gives a two-step interval with just
+two chains. If their first labels agree, the rising chain needs a larger
+second label than its competitor, contradicting lexicographic minimality.
+
+Apply this to the identity and to the reverse permutation. We obtain
+$n-1$ distinct labels for the pairs $(i,i+1)$ and $n-1$ distinct labels
+for $(i+1,i)$, $1\le i<n$. Each ascending pair also occurs in the reverse
+permutation with just that pair interchanged, at inversion number $N-1$.
+Each descending pair occurs one swap from the identity, at inversion
+number one. The displayed inequalities therefore put the ascending
+labels above $N-1$ and the descending labels at most $1$ in the strict
+case. In the weak case the respective bounds are $\ge N-1$ and $<1$. Between the groups lie the compulsory bottom
+labels $2,\ldots,N-1$ or $1,\ldots,N-2$, respectively. The total is
+$2(n-1)+(N-2)$.
+\end{proof}
+
+\newpage
+\section{A sharp example on four letters}
+
+\begin{corollary}\label{cor:four}
+On the permutohedron face lattice on four letters, with inversion numbers
+on bottom edges and each merge label a function of the ordered pair of
+adjacent blocks merged, the minimum size of a totally ordered EL alphabet
+is ten under either convention.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{thm:bound} gives the lower bound. For strict increase use
+the following table. A string denotes the set of its digits, so
+$24|3$ means merging $\{2,4\}$ on the left with $\{3\}$ on the right.
+For weak increase subtract one from every table entry. Both rules keep
+the bottom labels unchanged.
+
+\begin{center}
+\begin{tabular}{r l}
+\toprule
+Strict label & Ordered pairs of blocks \\
+\midrule
+$-1$ & $4|2\quad 4|3\quad 4|23\quad 4|123$ \\
+$0$ & $3|2\quad 24|3\quad 2|34\quad 34|2\quad 3|12\quad 4|12\quad 4|13\quad 24|13\quad 34|12$ \\
+$1$ & $2|1\quad 3|1\quad 4|1\quad 23|1\quad 1|234\quad 234|1$ \\
+$2$ & $13|2\quad 1|23\quad 2|13\quad 3|14\quad 14|23$ \\
+$3$ & $24|1\quad 2|134$ \\
+$4$ & $34|1\quad 3|124$ \\
+$5$ & $1|3\quad 14|2\quad 2|14\quad 12|34\quad 134|2$ \\
+$6$ & $1|2\quad 14|3\quad 1|34\quad 3|24\quad 124|3\quad 13|24\quad 23|14$ \\
+$7$ & $2|3\quad 12|3\quad 12|4\quad 1|24$ \\
+$8$ & $1|4\quad 2|4\quad 3|4\quad 13|4\quad 23|4\quad 123|4$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Here is the finite verification, reproduced by \texttt{check.py}.
+The table contains each of the $3^4-2\cdot2^4+1=50$ possible ordered
+pairs of disjoint nonempty blocks once, by assigning each letter to
+the left block, the right block or neither and excluding empty blocks.
+Generate all faces from the bottom by adjoining each permutation and
+then taking all adjacent merges. This reaches every face by refinement.
+From each starting face extend the empty path recursively by every cover,
+recording both words at each endpoint before extending further.
+Each path occurs once since its last edge and preceding path are unique.
+
+Group these records by the two endpoints, retaining multiplicity.
+For each group mark the rows whose strict words rise strictly and those
+whose weak words rise weakly. In every group both tests mark the same
+single row, and each of its words is lexicographically smaller than all
+competitors for that rule. This checks the two alphabets
+$\{-1,\ldots,8\}$ and $\{-2,\ldots,7\}$.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{R} Giovanni Rossi, \emph{Beyond geometric lattices: pseudo-atoms and redundant join representations in the face lattice of the permutohedron},
+\href{https://arxiv.org/pdf/2611.25741v1}{arXiv:2611.25741v1} (2026).
+\bibitem{S} Bruce E. Sagan and Sheila Sundaram, \emph{Ordered set partition posets},
+\href{https://escholarship.org/uc/item/905878v8}{Combinatorial Theory \textbf{6} (2026), no.~4, \#3}.
+Page references follow \href{https://arxiv.org/pdf/2506.23355v3}{arXiv:2506.23355v3}.
+\bibitem{W} Michelle L. Wachs, \emph{Poset Topology: Tools and Applications},
+\href{https://arxiv.org/pdf/math/0602226v2}{arXiv:math/0602226v2} (2006).
+\bibitem{E} Richard Ehrenborg, Sophie Morel and Margaret Readdy,
+\emph{Some combinatorial identities appearing in the calculation of the
+cohomology of Siegel modular varieties},
+\href{https://doi.org/10.5802/alco.66}{Algebraic Combinatorics \textbf{2} (2019), 863--878}.
+\bibitem{B} Anders Bj\"orner,
+\emph{Some combinatorial and algebraic properties of Coxeter complexes and Tits buildings},
+\href{https://doi.org/10.1016/0001-8708(84)90021-5}{Advances in Mathematics \textbf{52} (1984), 173--212}.
+\end{thebibliography}
+
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+\end{document}
